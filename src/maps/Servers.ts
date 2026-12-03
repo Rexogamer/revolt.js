@@ -49,6 +49,8 @@ export class Server {
     flags: Nullable<number> = null;
     discoverable: Nullable<boolean> = null;
 
+    approximate_member_count: number;
+
     get channels() {
         return this.channel_ids
             .map((x) => this.client.channels.get(x))
@@ -115,8 +117,8 @@ export class Server {
         }
 
         if (uncategorised.size > 0) {
-            const channels = [...uncategorised].map(
-                (key) => this.client.channels.get(key)!,
+            const channels = [...uncategorised].map((key) =>
+                this.client.channels.get(key)!,
             );
 
             if (defaultCategory) {
@@ -209,6 +211,8 @@ export class Server {
         this.flags = toNullable(data.flags);
         this.discoverable = toNullable(data.discoverable);
 
+        this.approximate_member_count = data.approximate_member_count;
+
         makeAutoObservable(this, {
             _id: false,
             client: false,
@@ -256,6 +260,7 @@ export class Server {
         apply("nsfw");
         apply("flags");
         apply("discoverable");
+        apply("approximate_member_count");
     }
 
     /**

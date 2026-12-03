@@ -59,6 +59,8 @@ export interface ClientOptions {
     ackRateLimiter: boolean;
 }
 
+/* eslint-disable no-unused-vars */
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
 export declare interface Client {
     on(event: "connected", listener: () => void): this;
     on(event: "connecting", listener: () => void): this;
@@ -117,6 +119,7 @@ export declare interface Client {
         listener: (id: string, emoji?: Emoji) => void,
     ): this;
 }
+/* eslint-enable no-unused-vars */
 
 /**
  * Regular expression for mentions.
@@ -150,6 +153,7 @@ export type RevoltOrUpryzingConfig = RevoltConfig & {
     };
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
 export class Client extends EventEmitter {
     heartbeat: number;
 
@@ -346,8 +350,10 @@ export class Client extends EventEmitter {
         return await this.api.get(`/invites/${code as ""}`);
     }
 
+    /* eslint-disable no-unused-vars */
     async joinInvite(code: string): Promise<Server>;
     async joinInvite(invite: InviteResponse): Promise<Server>;
+    /* eslint-enable no-unused-vars */
 
     /**
      * Use an invite.

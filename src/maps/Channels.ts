@@ -12,6 +12,7 @@ import type {
     Message as MessageI,
     User,
     VoiceInformation,
+    DataCreateInvite,
 } from "stoat-api";
 
 import { action, computed, makeAutoObservable, runInAction } from "mobx";
@@ -591,9 +592,10 @@ export class Channel {
      * Create an invite to the channel
      * @returns Newly created invite code
      */
-    async createInvite() {
+    async createInvite(params?: DataCreateInvite) {
         return await this.client.api.post(
             `/channels/${this._id as ""}/invites`,
+            { ...params },
         );
     }
 
